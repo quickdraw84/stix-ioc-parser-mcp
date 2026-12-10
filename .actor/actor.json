@@ -1,0 +1,35 @@
+{
+    "$schema": "https://apify.com/schemas/v1/actor.ide.json",
+    "actorSpecification": 1,
+    "name": "stix-ioc-parser-mcp",
+    "exampleRunInput": {
+        "body": "{\"defang\":false,\"dryRun\":true}",
+        "contentType": "application/json"
+    },
+    "version": "0.1",
+    "buildTag": "latest",
+    "usesStandbyMode": false,
+    "defaultRunOptions": {
+        "build": "latest",
+        "timeoutSecs": 300,
+        "memoryMbytes": 512
+    },
+    "meta": {
+        "templateId": "python-empty",
+        "generatedBy": "Antigravity with Gemini"
+    },
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile",
+    "title": "STIX 2.1 IOC Parser MCP - Threat Intel Graph",
+    "description": "Validate STIX 2.1 JSON threat bundles locally, extract observables and indicator patterns (IPs, domains, URLs, hashes, emails, CVEs), map MITRE ATT&CK references, and build relationship graphs.",
+    "seoTitle": "STIX 2.1 Bundle Validator & ATT&CK Extractor",
+    "seoDescription": "Validate STIX 2.1 JSON threat bundles locally, extract IPs, domains, hashes, URLs, and CVEs, map MITRE ATT&CK techniques, and emit graph edges.",
+    "categories": [
+        "DEVELOPER_TOOLS",
+        "AI"
+    ]
+}

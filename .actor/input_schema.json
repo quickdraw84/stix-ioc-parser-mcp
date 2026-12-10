@@ -1,0 +1,56 @@
+{
+    "$schema": "https://apify.com/schemas/v1/input.ide.json",
+    "title": "STIX 2.1 Bundle Validator & IOC Extractor Input",
+    "description": "Ingest STIX 2.1 JSON bundles locally to validate required SDO/SRO fields, extract normalized IOCs, map MITRE ATT&CK references, and output relationship graph edges.",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "stixBundles": {
+            "title": "STIX 2.1 Bundles (JSON Strings)",
+            "type": "array",
+            "description": "Array of STIX 2.1 JSON bundle strings.",
+            "editor": "stringList",
+            "default": [
+                "{\"type\":\"bundle\",\"id\":\"bundle--44af6c39-c09b-49c5-9de2-394224b04700\",\"objects\":[{\"type\":\"threat-actor\",\"spec_version\":\"2.1\",\"id\":\"threat-actor--8e2e2d2b-17d4-4cbf-938f-98ee46b3cd3f\",\"created\":\"2026-10-01T12:00:00Z\",\"modified\":\"2026-10-01T12:00:00Z\",\"name\":\"APT-Demo\",\"threat_actor_types\":[\"nation-state\"]},{\"type\":\"malware\",\"spec_version\":\"2.1\",\"id\":\"malware--31b940d4-6f7f-459a-80ea-9c1f17b5891b\",\"created\":\"2026-10-01T12:05:00Z\",\"modified\":\"2026-10-01T12:05:00Z\",\"name\":\"CobaltBeacon\",\"is_family\":true},{\"type\":\"attack-pattern\",\"spec_version\":\"2.1\",\"id\":\"attack-pattern--7e33a43e-e34b-40ec-89da-36c9bb2cacd5\",\"created\":\"2026-10-01T12:10:00Z\",\"modified\":\"2026-10-01T12:10:00Z\",\"name\":\"PowerShell Execution\",\"external_references\":[{\"source_name\":\"mitre-attack\",\"external_id\":\"T1059.001\",\"url\":\"https://attack.mitre.org/techniques/T1059/001\"}],\"kill_chain_phases\":[{\"kill_chain_name\":\"mitre-attack\",\"phase_name\":\"execution\"}]},{\"type\":\"vulnerability\",\"spec_version\":\"2.1\",\"id\":\"vulnerability--0c7b5b88-8ff7-4a4d-aa9d-feb398cd0061\",\"created\":\"2026-10-01T12:12:00Z\",\"modified\":\"2026-10-01T12:12:00Z\",\"name\":\"CVE-2024-3094\",\"external_references\":[{\"source_name\":\"cve\",\"external_id\":\"CVE-2024-3094\"}]},{\"type\":\"indicator\",\"spec_version\":\"2.1\",\"id\":\"indicator--8e2e2d2b-17d4-4cbf-938f-98ee46b3cd99\",\"created\":\"2026-10-01T12:15:00Z\",\"modified\":\"2026-10-01T12:15:00Z\",\"name\":\"C2 Beacon Indicators\",\"indicator_types\":[\"malicious-activity\"],\"pattern\":\"[ipv4-addr:value = '198.51.100.42' OR domain-name:value = 'c2.example.invalid' OR url:value = 'https://c2.example.invalid/gate' OR file:hashes.'SHA-256' = 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855' OR email-addr:value = 'ops@c2.example.invalid']\",\"pattern_type\":\"stix\",\"valid_from\":\"2026-10-01T12:15:00Z\",\"confidence\":90},{\"type\":\"ipv6-addr\",\"spec_version\":\"2.1\",\"id\":\"ipv6-addr--1a2b3c4d-1111-4222-8333-444455556666\",\"value\":\"2001:db8::42\"},{\"type\":\"file\",\"spec_version\":\"2.1\",\"id\":\"file--9f8e7d6c-1111-4222-8333-444455556666\",\"name\":\"dropper.bin\",\"hashes\":{\"MD5\":\"d41d8cd98f00b204e9800998ecf8427e\",\"SHA-1\":\"da39a3ee5e6b4b0d3255bfef95601890afd80709\"}},{\"type\":\"relationship\",\"spec_version\":\"2.1\",\"id\":\"relationship--57da9224-2b8a-4e1a-a3c1-111122223333\",\"created\":\"2026-10-01T12:20:00Z\",\"modified\":\"2026-10-01T12:20:00Z\",\"relationship_type\":\"uses\",\"source_ref\":\"threat-actor--8e2e2d2b-17d4-4cbf-938f-98ee46b3cd3f\",\"target_ref\":\"malware--31b940d4-6f7f-459a-80ea-9c1f17b5891b\"},{\"type\":\"relationship\",\"spec_version\":\"2.1\",\"id\":\"relationship--67da9224-2b8a-4e1a-a3c1-111122223334\",\"created\":\"2026-10-01T12:21:00Z\",\"modified\":\"2026-10-01T12:21:00Z\",\"relationship_type\":\"indicates\",\"source_ref\":\"indicator--8e2e2d2b-17d4-4cbf-938f-98ee46b3cd99\",\"target_ref\":\"malware--31b940d4-6f7f-459a-80ea-9c1f17b5891b\"},{\"type\":\"relationship\",\"spec_version\":\"2.1\",\"id\":\"relationship--77da9224-2b8a-4e1a-a3c1-111122223335\",\"created\":\"2026-10-01T12:22:00Z\",\"modified\":\"2026-10-01T12:22:00Z\",\"relationship_type\":\"uses\",\"source_ref\":\"malware--31b940d4-6f7f-459a-80ea-9c1f17b5891b\",\"target_ref\":\"attack-pattern--7e33a43e-e34b-40ec-89da-36c9bb2cacd5\"}]}"
+            ],
+            "prefill": [
+                "{\"type\":\"bundle\",\"id\":\"bundle--44af6c39-c09b-49c5-9de2-394224b04700\",\"objects\":[{\"type\":\"threat-actor\",\"spec_version\":\"2.1\",\"id\":\"threat-actor--8e2e2d2b-17d4-4cbf-938f-98ee46b3cd3f\",\"created\":\"2026-10-01T12:00:00Z\",\"modified\":\"2026-10-01T12:00:00Z\",\"name\":\"APT-Demo\",\"threat_actor_types\":[\"nation-state\"]},{\"type\":\"malware\",\"spec_version\":\"2.1\",\"id\":\"malware--31b940d4-6f7f-459a-80ea-9c1f17b5891b\",\"created\":\"2026-10-01T12:05:00Z\",\"modified\":\"2026-10-01T12:05:00Z\",\"name\":\"CobaltBeacon\",\"is_family\":true},{\"type\":\"attack-pattern\",\"spec_version\":\"2.1\",\"id\":\"attack-pattern--7e33a43e-e34b-40ec-89da-36c9bb2cacd5\",\"created\":\"2026-10-01T12:10:00Z\",\"modified\":\"2026-10-01T12:10:00Z\",\"name\":\"PowerShell Execution\",\"external_references\":[{\"source_name\":\"mitre-attack\",\"external_id\":\"T1059.001\",\"url\":\"https://attack.mitre.org/techniques/T1059/001\"}],\"kill_chain_phases\":[{\"kill_chain_name\":\"mitre-attack\",\"phase_name\":\"execution\"}]},{\"type\":\"vulnerability\",\"spec_version\":\"2.1\",\"id\":\"vulnerability--0c7b5b88-8ff7-4a4d-aa9d-feb398cd0061\",\"created\":\"2026-10-01T12:12:00Z\",\"modified\":\"2026-10-01T12:12:00Z\",\"name\":\"CVE-2024-3094\",\"external_references\":[{\"source_name\":\"cve\",\"external_id\":\"CVE-2024-3094\"}]},{\"type\":\"indicator\",\"spec_version\":\"2.1\",\"id\":\"indicator--8e2e2d2b-17d4-4cbf-938f-98ee46b3cd99\",\"created\":\"2026-10-01T12:15:00Z\",\"modified\":\"2026-10-01T12:15:00Z\",\"name\":\"C2 Beacon Indicators\",\"indicator_types\":[\"malicious-activity\"],\"pattern\":\"[ipv4-addr:value = '198.51.100.42' OR domain-name:value = 'c2.example.invalid' OR url:value = 'https://c2.example.invalid/gate' OR file:hashes.'SHA-256' = 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855' OR email-addr:value = 'ops@c2.example.invalid']\",\"pattern_type\":\"stix\",\"valid_from\":\"2026-10-01T12:15:00Z\",\"confidence\":90},{\"type\":\"ipv6-addr\",\"spec_version\":\"2.1\",\"id\":\"ipv6-addr--1a2b3c4d-1111-4222-8333-444455556666\",\"value\":\"2001:db8::42\"},{\"type\":\"file\",\"spec_version\":\"2.1\",\"id\":\"file--9f8e7d6c-1111-4222-8333-444455556666\",\"name\":\"dropper.bin\",\"hashes\":{\"MD5\":\"d41d8cd98f00b204e9800998ecf8427e\",\"SHA-1\":\"da39a3ee5e6b4b0d3255bfef95601890afd80709\"}},{\"type\":\"relationship\",\"spec_version\":\"2.1\",\"id\":\"relationship--57da9224-2b8a-4e1a-a3c1-111122223333\",\"created\":\"2026-10-01T12:20:00Z\",\"modified\":\"2026-10-01T12:20:00Z\",\"relationship_type\":\"uses\",\"source_ref\":\"threat-actor--8e2e2d2b-17d4-4cbf-938f-98ee46b3cd3f\",\"target_ref\":\"malware--31b940d4-6f7f-459a-80ea-9c1f17b5891b\"},{\"type\":\"relationship\",\"spec_version\":\"2.1\",\"id\":\"relationship--67da9224-2b8a-4e1a-a3c1-111122223334\",\"created\":\"2026-10-01T12:21:00Z\",\"modified\":\"2026-10-01T12:21:00Z\",\"relationship_type\":\"indicates\",\"source_ref\":\"indicator--8e2e2d2b-17d4-4cbf-938f-98ee46b3cd99\",\"target_ref\":\"malware--31b940d4-6f7f-459a-80ea-9c1f17b5891b\"},{\"type\":\"relationship\",\"spec_version\":\"2.1\",\"id\":\"relationship--77da9224-2b8a-4e1a-a3c1-111122223335\",\"created\":\"2026-10-01T12:22:00Z\",\"modified\":\"2026-10-01T12:22:00Z\",\"relationship_type\":\"uses\",\"source_ref\":\"malware--31b940d4-6f7f-459a-80ea-9c1f17b5891b\",\"target_ref\":\"attack-pattern--7e33a43e-e34b-40ec-89da-36c9bb2cacd5\"}]}"
+            ]
+        },
+        "stixJson": {
+            "title": "Single STIX 2.1 Bundle JSON (Optional Alias)",
+            "type": "string",
+            "description": "Optional single STIX 2.1 bundle JSON string.",
+            "editor": "textarea"
+        },
+        "bundleUrls": {
+            "title": "STIX 2.1 Bundle URLs (Optional)",
+            "type": "array",
+            "description": "Optional list of public HTTP/HTTPS URLs returning STIX 2.1 JSON bundles.",
+            "editor": "stringList"
+        },
+        "iocTypes": {
+            "title": "Filter IOC Types (Optional)",
+            "type": "array",
+            "description": "Optional subset of IOC types to emit (e.g., ipv4, ipv6, domain, url, md5, sha1, sha256, email, cve). Empty means all.",
+            "editor": "stringList"
+        },
+        "defang": {
+            "title": "Defang Network IOCs",
+            "type": "boolean",
+            "description": "When true, defangs URLs, domains, IPs, and emails (e.g., hxxp://, [.]) for safe sharing.",
+            "editor": "checkbox",
+            "default": false,
+            "prefill": false
+        },
+        "dryRun": {
+            "title": "Dry Run Mode",
+            "type": "boolean",
+            "description": "When true, executes full local STIX 2.1 validation, IOC extraction, and graph mapping without Pay-Per-Event charges.",
+            "editor": "checkbox",
+            "default": true,
+            "prefill": true
+        }
+    },
+    "required": []
+}
